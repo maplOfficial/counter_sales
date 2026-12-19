@@ -147,7 +147,7 @@ function renderPrintReport(){
 }
 function printQrBlock(monthKey){
   try{
-    const url='https://maplofficial.github.io/counter_sales/index.html#print='+monthKey,qr=qrcode(0,'M');qr.addData(url);qr.make();
+    const url='https://maplofficial.github.io/counter_sales/#print='+monthKey,qr=qrcode(0,'M');qr.addData(url);qr.make();
     return `<div class="print-qr" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 0;break-inside:avoid"><div style="width:84px;height:84px;background:#fff">${qr.createSvgTag({cellSize:4,margin:0,scalable:true})}</div><div style="text-align:left;font-size:9pt;line-height:1.5"><b>যাচাই করতে QR কোড স্ক্যান করুন</b><br>স্ক্যান করলে অনলাইন Print / Download PDF সেকশনে এই মাসের রিপোর্ট খুলবে।</div></div>`;
   }catch(e){return ''}
 }
